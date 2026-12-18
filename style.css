@@ -1,0 +1,398 @@
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f7fc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263449;
+}
+
+h2, h4, h5, h6 {
+    font-weight: 700;
+}
+
+p {
+    color: #64748b;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    padding: 16px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 21px;
+    letter-spacing: 0.3px;
+}
+
+/* =====================================
+   PAGE HEADER
+===================================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    margin-bottom: 0;
+}
+
+.page-header input {
+    min-width: 190px;
+}
+
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #2563eb;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.stat-card p {
+    margin-bottom: 7px;
+    font-size: 13px;
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.present-card {
+    border-left-color: #16a34a;
+}
+
+.present-card .stat-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.absent-card {
+    border-left-color: #dc2626;
+}
+
+.absent-card .stat-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.percentage-card {
+    border-left-color: #9333ea;
+}
+
+.percentage-card .stat-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+/* =====================================
+   MAIN CARD
+===================================== */
+
+.main-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h4 {
+    font-size: 19px;
+    margin-bottom: 5px;
+    color: #263449;
+}
+
+.section-heading span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-control,
+.form-select {
+    padding: 11px 13px;
+    border: 1px solid #dbe3ef;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.table {
+    margin-bottom: 0;
+    min-width: 900px;
+}
+
+.table thead th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 14px 12px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =====================================
+   ATTENDANCE STATUS
+===================================== */
+
+.attendance-select {
+    min-width: 115px;
+    font-size: 12px;
+    padding: 7px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-present {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-absent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-not-marked {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.action-btn {
+    border: none;
+    padding: 7px 9px;
+    border-radius: 6px;
+    margin: 2px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.history-btn {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+/* =====================================
+   EMPTY MESSAGE
+===================================== */
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #94a3b8;
+}
+
+.empty-message i {
+    font-size: 42px;
+    color: #cbd5e1;
+}
+
+.empty-message h5 {
+    margin-top: 12px;
+    color: #475569;
+}
+
+.empty-message p {
+    margin-bottom: 0;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .container-fluid {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .main-card {
+        padding: 16px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .page-header h2 {
+        font-size: 23px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .export-buttons {
+        width: 100%;
+    }
+
+    .export-buttons button {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+
+    .navbar-text {
+        font-size: 11px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+}

@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Attendance Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-mortarboard-fill"></i>
+                Student Attendance
+            </a>
+
+            <span class="navbar-text text-white">
+                Admin Dashboard
+            </span>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container-fluid px-4 py-4">
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <section class="page-header mb-4">
+
+            <div>
+                <h2>Dashboard</h2>
+
+                <p>
+                    Manage students and their daily attendance.
+                </p>
+            </div>
+
+            <div>
+                <label for="attendanceDate" class="form-label">
+                    Select Attendance Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                    class="form-control">
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD CARDS ================= -->
+
+        <section class="row g-3 mb-4">
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card total-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Students</p>
+                        <h3 id="totalStudents">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card present-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Present Students</p>
+                        <h3 id="presentCount">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card absent-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <p>Absent Students</p>
+                        <h3 id="absentCount">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="stat-card percentage-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <div>
+                        <p>Attendance Percentage</p>
+                        <h3 id="attendancePercentage">0%</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADD STUDENT FORM ================= -->
+
+        <section class="main-card mb-4">
+
+            <div class="section-heading">
+
+                <h4>
+                    <i class="bi bi-person-plus"></i>
+                    Student Management
+                </h4>
+
+                <span id="formMode">Add New Student</span>
+
+            </div>
+
+
+            <form id="studentForm">
+
+                <input
+                    type="hidden"
+                    id="editStudentId">
+
+
+                <div class="row g-3">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label class="form-label">
+                            Student Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            class="form-control"
+                            placeholder="Enter student name"
+                            maxlength="60"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label class="form-label">
+                            Roll Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="rollNumber"
+                            class="form-control"
+                            placeholder="Enter roll number"
+                            maxlength="20"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label class="form-label">
+                            Class / Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentClass"
+                            class="form-control"
+                            placeholder="Example: B.Tech CSE"
+                            maxlength="40"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="submitBtn">
+
+                            <i class="bi bi-plus-circle"></i>
+                            Add Student
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            id="resetBtn">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE TABLE ================= -->
+
+        <section class="main-card">
+
+            <div class="section-heading flex-wrap gap-3">
+
+                <div>
+
+                    <h4>
+                        <i class="bi bi-calendar-check"></i>
+                        Attendance Records
+                    </h4>
+
+                    <p class="mb-0">
+                        Manage and track daily student attendance.
+                    </p>
+
+                </div>
+
+
+                <div class="export-buttons">
+
+                    <button
+                        class="btn btn-success"
+                        id="downloadCSV">
+
+                        <i class="bi bi-filetype-csv"></i>
+                        CSV
+
+                    </button>
+
+
+                    <button
+                        class="btn btn-danger"
+                        id="downloadPDF">
+
+                        <i class="bi bi-filetype-pdf"></i>
+                        PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+
+            <div class="row g-3 my-3">
+
+                <div class="col-lg-5 col-md-6">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search by name or roll number...">
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <select
+                        id="filterAttendance"
+                        class="form-select">
+
+                        <option value="all">All Students</option>
+
+                        <option value="Present">Present</option>
+
+                        <option value="Absent">Absent</option>
+
+                        <option value="Not Marked">Not Marked</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-lg-4">
+
+                    <button
+                        class="btn btn-outline-primary w-100"
+                        id="markAllPresent">
+
+                        <i class="bi bi-check-all"></i>
+                        Mark All Present
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Student Table -->
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Student Name</th>
+
+                            <th>Roll Number</th>
+
+                            <th>Class</th>
+
+                            <th>Attendance</th>
+
+                            <th>Attendance %</th>
+
+                            <th>History</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentTableBody">
+
+                        <!-- JavaScript generates records -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="emptyMessage" class="empty-message">
+
+                <i class="bi bi-people"></i>
+
+                <h5>No Students Found</h5>
+
+                <p>Add your first student to get started.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE HISTORY ================= -->
+
+        <section class="main-card mt-4 d-none" id="historySection">
+
+            <div class="section-heading">
+
+                <h4>
+                    <i class="bi bi-clock-history"></i>
+                    Student Attendance History
+                </h4>
+
+                <button
+                    class="btn btn-sm btn-outline-secondary"
+                    id="closeHistory">
+
+                    Close
+
+                </button>
+
+            </div>
+
+
+            <h6 id="historyStudentName" class="mt-3"></h6>
+
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="text-center py-3">
+
+        <p class="mb-0">
+            Student Attendance Management System |
+            Built with HTML, CSS and JavaScript
+        </p>
+
+    </footer>
+
+
+    <!-- ================= EXTERNAL LIBRARIES ================= -->
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- jsPDF -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js">
+    </script>
+
+
+    <!-- jsPDF AutoTable -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js">
+    </script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
