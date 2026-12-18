@@ -1,7 +1,10 @@
-
 # Student Attendance Management System
 
 A responsive Student Attendance Management System built using HTML, CSS, JavaScript and Bootstrap 5.
+
+## 🚀 Live Demo
+
+[View Live Project](https://student-attendance-management-syste-nu-seven.vercel.app/)
 
 ## Features
 
@@ -33,11 +36,10 @@ A responsive Student Attendance Management System built using HTML, CSS, JavaScr
 
 ```text
 Student-Attendance-System/
-│
 ├── index.html
-├── css/
+├── 
 │   └── style.css
-├── js/
+├── 
 │   └── script.js
 └── README.md
 ```
@@ -47,12 +49,10 @@ Student-Attendance-System/
 1. Clone this repository.
 2. Open the project folder in VS Code.
 3. Open index.html in your browser.
-4. Start managing student attendance.
 
 ## Data Storage
 
-Student information and attendance records are stored
-in browser LocalStorage.
+Student information and attendance records are stored in browser LocalStorage.
 
 ## Future Improvements
 
